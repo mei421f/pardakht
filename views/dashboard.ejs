@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد | پنل پرداخت</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">Z</div>
+      <div>
+        <span>پنل پرداخت</span><br>
+        <small>مدیریت صفحات پرداخت زیبال</small>
+      </div>
+    </div>
+
+    <div class="topbar">
+      <h1 style="margin:0;">صفحات پرداخت</h1>
+      <div class="actions">
+        <a href="/admin/links/new" class="btn btn-gold">+ ساخت صفحه پرداخت جدید</a>
+        <form method="POST" action="/admin/logout" style="display:inline;">
+          <button class="btn btn-ghost" type="submit">خروج</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card receipt">
+      <div class="pad" style="padding-bottom:8px;">
+        <% if (links.length === 0) { %>
+          <div class="empty">
+            <p>هنوز هیچ صفحه پرداختی نساخته‌اید.</p>
+            <a href="/admin/links/new" class="btn btn-gold">ساخت اولین صفحه</a>
+          </div>
+        <% } else { %>
+          <table>
+            <thead>
+              <tr>
+                <th>عنوان</th>
+                <th>مبلغ (تومان)</th>
+                <th>وضعیت</th>
+                <th>تراکنش‌ها</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% links.forEach(function(l) { %>
+                <tr>
+                  <td>
+                    <div class="link-row-title"><%= l.title %></div>
+                    <a class="link-url" href="<%= baseUrl %>/pay/<%= l.slug %>" target="_blank"><%= baseUrl %>/pay/<%= l.slug %></a>
+                  </td>
+                  <td class="mono"><%= formatToman(l.amountToman) %></td>
+                  <td>
+                    <span class="badge <%= l.active ? 'badge-on' : 'badge-off' %>"><%= l.active ? 'فعال' : 'غیرفعال' %></span>
+                  </td>
+                  <td><a href="/admin/links/<%= l.id %>"><%= l.paidCount %> پرداخت‌شده / <%= l.txCount %> کل</a></td>
+                  <td>
+                    <div style="display:flex; gap:6px; justify-content:flex-end;">
+                      <form method="POST" action="/admin/links/<%= l.id %>/toggle">
+                        <button class="btn btn-ghost" type="submit" style="padding:8px 12px; font-size:12.5px;"><%= l.active ? 'غیرفعال کردن' : 'فعال کردن' %></button>
+                      </form>
+                      <form method="POST" action="/admin/links/<%= l.id %>/delete" onsubmit="return confirm('این صفحه پرداخت حذف شود؟');">
+                        <button class="btn btn-danger" type="submit" style="padding:8px 12px; font-size:12.5px;">حذف</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        <% } %>
+      </div>
+    </div>
+    <footer class="foot">تراکنش‌ها روی سرور ذخیره می‌شوند — درصورت استفاده از فضای ذخیره‌سازی موقت Railway، این داده‌ها با هر دیپلوی جدید پاک می‌شوند.</footer>
+  </div>
+</body>
+</html>

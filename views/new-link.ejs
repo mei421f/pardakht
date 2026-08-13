@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ساخت صفحه پرداخت | پنل پرداخت</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="wrap" style="max-width:560px;">
+    <div class="brand">
+      <div class="mark">Z</div>
+      <div>
+        <span>پنل پرداخت</span><br>
+        <small>ساخت صفحه پرداخت جدید</small>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="pad">
+        <h1>صفحه پرداخت جدید</h1>
+        <p class="lead">یک لینک پرداخت بسازید که مشتری با باز کردن آن به درگاه زیبال هدایت می‌شود.</p>
+
+        <% if (error) { %>
+          <div class="error-box"><%= error %></div>
+        <% } %>
+
+        <form method="POST" action="/admin/links/new">
+          <div class="field">
+            <label>عنوان (مثلاً: هزینه طراحی سایت)</label>
+            <input type="text" name="title" value="<%= form.title || '' %>" required autofocus>
+          </div>
+          <div class="field">
+            <label>توضیحات (اختیاری)</label>
+            <textarea name="description"><%= form.description || '' %></textarea>
+          </div>
+          <div class="field">
+            <label>مبلغ (تومان)</label>
+            <input type="number" dir="ltr" name="amount" min="1000" step="1000" value="<%= form.amount || '' %>" required>
+            <div class="hint">مبلغ به تومان وارد شود؛ هنگام اتصال به زیبال به‌صورت خودکار به ریال تبدیل می‌شود.</div>
+          </div>
+          <div class="field">
+            <label>آدرس دلخواه صفحه (اختیاری)</label>
+            <input type="text" dir="ltr" name="customSlug" placeholder="مثلاً: design-fee" value="<%= form.customSlug || '' %>">
+            <div class="hint">فقط حروف انگلیسی، عدد و خط تیره. خالی بگذارید تا خودکار ساخته شود.</div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:22px;">
+            <button class="btn btn-gold" type="submit">ساخت صفحه پرداخت</button>
+            <a href="/admin" class="btn btn-ghost">انصراف</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

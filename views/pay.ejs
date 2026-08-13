@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= link.title %> — پرداخت</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="wrap" style="max-width:440px; padding-top:60px;">
+    <div class="brand center" style="justify-content:center;">
+      <div class="mark">Z</div>
+      <div>
+        <span>صورت‌حساب پرداخت</span>
+      </div>
+    </div>
+
+    <div class="card receipt">
+      <div class="pad center">
+        <h2 style="font-weight:600; color:var(--ink-soft); margin-bottom:2px;"><%= link.title %></h2>
+        <% if (link.description) { %><p class="lead" style="margin-bottom:18px;"><%= link.description %></p><% } %>
+
+        <div class="amount-display"><%= link.amountToman.toLocaleString('en-US') %></div>
+        <div class="amount-unit" style="margin-bottom:24px;">تومان</div>
+
+        <% if (error) { %>
+          <div class="error-box"><%= error %></div>
+        <% } %>
+
+        <form method="POST" action="/pay/<%= link.slug %>/start">
+          <button class="btn btn-gold btn-block" type="submit">پرداخت با درگاه زیبال</button>
+        </form>
+        <p class="hint" style="margin-top:16px;">پس از کلیک به درگاه امن زیبال منتقل می‌شوید.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

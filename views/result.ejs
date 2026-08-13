@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= ok ? 'پرداخت موفق' : 'پرداخت ناموفق' %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="wrap" style="max-width:440px; padding-top:60px;">
+    <div class="card receipt">
+      <div class="pad center">
+        <div class="stamp <%= ok ? 'stamp-ok' : 'stamp-fail' %>"><%= ok ? '✓' : '✕' %></div>
+        <h1><%= ok ? 'پرداخت موفق' : 'پرداخت ناموفق' %></h1>
+        <p class="lead"><%= message %></p>
+
+        <% if (ok && typeof refNumber !== 'undefined' && refNumber) { %>
+          <div class="kv"><span class="k">شماره پیگیری</span><span class="v"><%= refNumber %></span></div>
+        <% } %>
+        <% if (link) { %>
+          <div class="kv"><span class="k">بابت</span><span class="v" style="font-family:'Vazirmatn'; direction:rtl;"><%= link.title %></span></div>
+        <% } %>
+
+        <% if (link) { %>
+          <a href="/pay/<%= link.slug %>" class="btn btn-ghost" style="margin-top:22px;">بازگشت به صفحه پرداخت</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

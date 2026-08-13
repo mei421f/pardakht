@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= link.title %> | پنل پرداخت</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">Z</div>
+      <div>
+        <span>پنل پرداخت</span><br>
+        <small><a href="/admin">بازگشت به داشبورد</a></small>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div class="pad">
+        <h1><%= link.title %></h1>
+        <% if (link.description) { %><p class="lead"><%= link.description %></p><% } %>
+        <div class="kv"><span class="k">مبلغ</span><span class="v"><%= formatToman(link.amountToman) %> تومان</span></div>
+        <div class="kv"><span class="k">لینک صفحه</span><span class="v"><a href="<%= baseUrl %>/pay/<%= link.slug %>" target="_blank"><%= baseUrl %>/pay/<%= link.slug %></a></span></div>
+        <div class="kv"><span class="k">وضعیت</span><span class="v"><span class="badge <%= link.active ? 'badge-on' : 'badge-off' %>"><%= link.active ? 'فعال' : 'غیرفعال' %></span></span></div>
+      </div>
+    </div>
+
+    <h2 style="margin-bottom:14px;">تراکنش‌ها</h2>
+    <div class="card receipt">
+      <div class="pad">
+        <% if (txs.length === 0) { %>
+          <div class="empty">هنوز تراکنشی برای این صفحه ثبت نشده است.</div>
+        <% } else { %>
+          <table>
+            <thead>
+              <tr>
+                <th>تاریخ</th>
+                <th>مبلغ</th>
+                <th>وضعیت</th>
+                <th>شماره پیگیری</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% txs.forEach(function(t) { %>
+                <tr>
+                  <td class="mono"><%= new Date(t.createdAt).toLocaleString('fa-IR') %></td>
+                  <td class="mono"><%= formatToman(t.amountToman) %></td>
+                  <td>
+                    <% if (t.status === 'paid') { %><span class="badge badge-paid">پرداخت‌شده</span>
+                    <% } else if (t.status === 'pending') { %><span class="badge badge-pending">در انتظار</span>
+                    <% } else { %><span class="badge badge-failed">ناموفق</span><% } %>
+                  </td>
+                  <td class="mono"><%= t.refNumber || t.trackId %></td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
